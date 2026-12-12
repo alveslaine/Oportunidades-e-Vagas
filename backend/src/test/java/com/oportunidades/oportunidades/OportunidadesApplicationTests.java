@@ -9,5 +9,4 @@ class OportunidadesApplicationTests {
 	@Test
 	void contextLoads() {
 	}
-
 }
