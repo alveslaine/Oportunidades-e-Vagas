@@ -5,7 +5,7 @@ WORKDIR /workspace/app
 COPY pom.xml settings.xml ./
 COPY src src
 
-RUN curl -sSI https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-parent/4.1.1/spring-boot-starter-parent-4.1.1.pom | head -n 15 || true
+RUN curl -sSI https://maven-central.storage-download.googleapis.com/maven2/org/springframework/boot/spring-boot-starter-parent/4.1.1/spring-boot-starter-parent-4.1.1.pom | head -n 5 || true
 
 RUN mvn -s settings.xml -U clean package -DskipTests
 
