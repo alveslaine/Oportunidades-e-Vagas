@@ -16,7 +16,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import com.oportunidades.oportunidades.controller.VagaController;
 import com.oportunidades.oportunidades.model.Vaga;
-import com.oportunidades.oportunidades.repository.VagaRepository;
+import com.oportunidades.oportunidades.service.VagaService;
 
 	@WebMvcTest(VagaController.class)
 	class VagaControllerTest {
@@ -25,7 +25,7 @@ import com.oportunidades.oportunidades.repository.VagaRepository;
 	    private MockMvc mockMvc;
 
 	    @MockitoBean
-	    private VagaRepository vagaRepository;
+	    private VagaService vagaService;
 
 	    @Test
 	    void deveListarTodasAsVagas() throws Exception {
@@ -34,7 +34,7 @@ import com.oportunidades.oportunidades.repository.VagaRepository;
 	        vaga.setId(1L);
 	        vaga.setNome("Desenvolvedora Java");
 
-	        when(vagaRepository.findAll()).thenReturn(List.of(vaga));
+	        when(vagaService.listarTodas()).thenReturn(List.of(vaga));
 
 	        mockMvc.perform(get("/vagas"))
 	                .andExpect(status().isOk())
